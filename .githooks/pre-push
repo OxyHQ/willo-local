@@ -1,4 +1,6 @@
 #!/bin/sh
 # Runs the fast checks before a push leaves this machine (docs/pre-push-verify.md).
+# A cheaper subset of `bun run check` on purpose (Biome and ruff on the changed files only): the
+# Home Assistant test suite needs its Python 3.14 environment and minutes, so it stays in CI.
 # It never blocks a push because a tool is missing: only a failing check does.
 exec sh "$(git rev-parse --show-toplevel)/scripts/pre-push.sh" "$@"

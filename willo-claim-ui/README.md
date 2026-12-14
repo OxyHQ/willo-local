@@ -39,9 +39,10 @@ every other path will 404.
 
 ## Lint and format
 
-[Biome](https://biomejs.dev) formats and lints this project (config in
-`biome.json`; CI runs `bunx biome ci .` from this directory via
-`.github/workflows/lint.yml`). Biome is scoped to `willo-claim-ui/` only —
+[Biome](https://biomejs.dev) formats and lints this project (config in the
+repository root's `biome.jsonc`, which extends the shared Oxy base; CI runs
+`bun run lint` at the root via `.github/workflows/lint.yml`). Biome is scoped
+to `willo-claim-ui/` only —
 the Python side of the repo and the JSON Home Assistant reads
 (`manifest.json`, `translations/`, `hacs.json`) are outside it.
 
