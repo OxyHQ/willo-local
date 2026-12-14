@@ -16,8 +16,9 @@ in CI or in a clone whose owner already chose another `core.hooksPath`.
 `scripts/pre-push.sh`, on the files this push changes (against the remote branch, or against
 the default branch for a new one), and only when the tool is installed: `gofmt -l`,
 `cargo fmt --check`, `terraform fmt -check`, `ruff check`, `php -l`, and Biome when the repo has
-a `biome.json`. Seconds, no network, no database. `sh scripts/pre-push.sh --all` runs the same
-checks by hand.
+a root `biome.json` or `biome.jsonc` (here, the claim UI's, as in `bun run lint`). Seconds, no
+network, no database: a cheaper subset of `bun run check`, whose pytest suite stays in CI.
+`sh scripts/pre-push.sh --all` runs the same checks by hand.
 
 - It fails closed only when a check fails. A missing tool, no base to compare with or an
   unexpected error lets the push through with a warning.

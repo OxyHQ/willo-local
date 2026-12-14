@@ -1,0 +1,51 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": ["@oxy.so/doctor/biome"],
+  "files": {
+    // Biome covers only the claim UI, as CI always ran it. The base includes "**" and its list is
+    // concatenated with this one, and a negation cannot be re-included, so everything else is
+    // excluded by name: the Home Assistant manifest, translations and add-on JSON keep Home
+    // Assistant's own layout. A new top-level directory or root file needs a line here.
+    "includes": [
+      "!.githooks",
+      "!.github",
+      "!custom_components",
+      "!docs",
+      "!haos-addon",
+      "!orchestrator",
+      "!scripts",
+      "!tests",
+      "!*.*",
+      // A Lottie animation, exported as is.
+      "!willo-claim-ui/src/lottie/connect-home-assistant.json"
+    ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "rules": {
+      "correctness": {
+        "useHookAtTopLevel": "error",
+        // New in Biome 2.6: these Bloom components render their string children inside <Text>.
+        "noReactNativeRawText": {
+          "level": "error",
+          "options": { "skip": ["Admonition", "H1", "Muted"] }
+        }
+      },
+      "style": {
+        "useComponentExportOnlyModules": {
+          "level": "warn",
+          "options": {
+            "allowConstantExport": true
+          }
+        }
+      },
+      "a11y": {
+        "noSvgWithoutTitle": "warn"
+      }
+    }
+  }
+}
