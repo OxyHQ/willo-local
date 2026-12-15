@@ -1,2 +1,5 @@
 # style: format with Biome
 17c77c8c20c1dbe349afe738c2aef23d3cbf2670
+
+# Biome 2.6.11: the format pass (squashed into #25 with the standard developer commands)
+fa8e155d2ae03f2e94cb2f05c2eba5710347c975
